@@ -2,9 +2,10 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FounderLinkedInLink from "../../components/FounderLinkedInLink.astro";
 import speakingImage from "../../assets/editorial/pa-world-2025.jpg";
 import "../../styles/editorial-pages.css";
-import { gishanConversationUrl, gishanEntity, gishanLinkedInUrl, gishanRole } from "../../config/entities";
+import { gishanConversationUrl, gishanEntity, gishanRole } from "../../config/entities";
 
 const title = "Gishan Nissanka | AI Transformation & Workforce Intelligence";
 const description = "Professional profile of Gishan Nissanka, an AI transformation and workforce intelligence leader, international speaker and Founder of Nissanka Advisory.";
@@ -49,7 +50,7 @@ const credentials = [
                     <p class="profile-role">{gishanRole}</p>
                     <p class="profile-founder">Founder, Nissanka Advisory</p>
                     <nav class="profile-actions" aria-label="Professional profile actions">
-                        <a class="profile-action" href={gishanLinkedInUrl} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="visually-hidden">(opens in a new tab)</span> <span aria-hidden="true">→</span></a>
+                        <FounderLinkedInLink class="profile-action" />
                         <a class="profile-action" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
                     </nav>
                 </div>

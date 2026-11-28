@@ -1,4 +1,5 @@
 export const organisationId = "https://nissanka.co.uk/#organisation";
+export const organisationLinkedInUrl = "https://www.linkedin.com/company/nissanka-advisory/";
 export const gishanId = "https://nissanka.co.uk/#gishan-nissanka";
 export const gishanProfileUrl = "https://nissanka.co.uk/profile/";
 export const gishanLinkedInUrl = "https://www.linkedin.com/in/gishan-nissanka-3907645/";
@@ -18,6 +19,7 @@ export const organisationEntity = {
         height: 180,
     },
     founder: { "@id": gishanId },
+    sameAs: [organisationLinkedInUrl],
 };
 
 export const gishanEntity = {
