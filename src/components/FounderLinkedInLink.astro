@@ -1,0 +1,46 @@
+---
+import { gishanLinkedInUrl } from "../config/entities";
+
+interface Props {
+    class?: string;
+}
+
+const { class: className, ...scopedAttributes } = Astro.props;
+---
+
+<a {...scopedAttributes} class:list={["founder-linkedin", className]} href={gishanLinkedInUrl} target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+        <path d="M0 0h24v24H0zM4.5 9v10.5h3.25V9zm1.625-4.75a1.875 1.875 0 1 0 0 3.75 1.875 1.875 0 0 0 0-3.75zM10 9v10.5h3.25V14c0-1.5.55-2.45 1.9-2.45 1.4 0 1.6 1.1 1.6 2.45v5.5H20v-6c0-3-1.1-4.75-3.8-4.75-1.5 0-2.5.7-3.1 1.65V9z" fill-rule="evenodd" />
+    </svg>
+    Connect on LinkedIn<span class="new-tab"> (opens in a new tab)</span>
+</a>
+
+<style>
+    .founder-linkedin {
+        color: inherit;
+    }
+
+    .founder-linkedin svg {
+        width: 1em;
+        height: 1em;
+        margin-inline-end: 0.35em;
+        vertical-align: -0.125em;
+    }
+
+    .new-tab {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    @media print {
+        .founder-linkedin {
+            display: none;
+        }
+    }
+</style>
