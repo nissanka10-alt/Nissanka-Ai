@@ -1,4 +1,5 @@
 ---
+import type { ComponentProps } from "astro/types";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import SeoHead from "../components/SeoHead.astro";
@@ -13,11 +14,12 @@ interface Props {
     image?: string;
     imageWidth?: number;
     imageHeight?: number;
+    socialDetails?: ComponentProps<typeof SeoHead>["socialDetails"];
     structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
     robots?: string;
 }
 
-const { title, description, path, type, image, imageWidth, imageHeight, structuredData, robots } = Astro.props;
+const { title, description, path, type, image, imageWidth, imageHeight, socialDetails, structuredData, robots } = Astro.props;
 const canonical = new URL(path, Astro.site);
 const defaultSocialImage = "/social/nissanka-advisory-og.png";
 const socialImage = image ?? defaultSocialImage;
@@ -42,6 +44,7 @@ const socialImageHeight = imageHeight ?? (image ? undefined : 630);
             image={socialImage}
             imageWidth={socialImageWidth}
             imageHeight={socialImageHeight}
+            {socialDetails}
             {robots}
         />
         {structuredData && <StructuredData data={structuredData} />}

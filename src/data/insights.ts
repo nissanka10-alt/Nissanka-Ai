@@ -1,6 +1,6 @@
 export const insightTopics = ["AI & Adoption", "Workforce Intelligence", "Leadership", "Governance", "Future of Work"] as const;
 export const insightGeographies = ["Global", "UK", "Sri Lanka"] as const;
-export const insightFormats = ["Article", "Research Note", "White Paper", "Research", "Framework", "Guide"] as const;
+export const insightFormats = ["Article", "Perspective", "Research Note", "White Paper", "Research", "Framework", "Guide"] as const;
 export const insightStatuses = ["Draft", "Published"] as const;
 export const regionalThemes = ["Data & Trust", "Workforce & Growth", "AI & Transformation"] as const;
 export const insightRegions = ["Buckinghamshire"] as const;
@@ -49,6 +49,7 @@ export interface InsightRegulatoryMetadata {
 interface InsightBase {
     title: string;
     displayTitle?: string;
+    regionalTitle?: string;
     slug: string;
     subtitle?: string;
     summary?: string;
@@ -89,6 +90,29 @@ export interface DraftInsight extends InsightBase {
 export type Insight = PublishedInsight | DraftInsight;
 
 export const insightRecords: Insight[] = [
+    {
+        title: "Buckinghamshire's AI readiness: the opportunity, the skills gap and what businesses need to do next",
+        regionalTitle: "Buckinghamshire's AI readiness",
+        slug: "buckinghamshire-ai-readiness",
+        subtitle: "What Buckinghamshire's 2026 Local Skills Improvement Plan tells us about AI adoption, workforce readiness and the challenge facing local businesses.",
+        summary: "What the county's Local Skills Improvement Plan reveals about AI adoption, workforce capability and the opportunity for local businesses.",
+        published: "2026-12-01",
+        author: "Gishan Nissanka",
+        readTime: "8 min read",
+        topic: "AI & Adoption",
+        geography: "UK",
+        region: "Buckinghamshire",
+        theme: "AI & Transformation",
+        audience: ["Business leaders", "SMEs", "HR leaders"],
+        format: "Perspective",
+        featured: false,
+        status: "Published",
+        references: [
+            { label: "Buckinghamshire Local Skills Improvement Plan (LSIP 2.0), 2026–2029, Buckinghamshire Business First. Particularly pages 3, 12 and 14, and the priority sector analysis.", url: "https://bbf.uk.com/business-support/local-skills-improvement-plan" },
+            { label: "Buckinghamshire Local Skills Improvement Plan 2.0, Annex A: Further Explanatory Information on Skills Needs, Buckinghamshire Business First.", url: "https://d1theeqoo0tk1x.cloudfront.net/aa/1783613581-97aa5c422a033c3074fb3839ad823a77-download.pdf" },
+            { label: "Buckinghamshire's Economic Growth Plan, Buckinghamshire Growth Board, May 2026 version.", url: "https://media.buckinghamshire.gov.uk/documents/GD002638_Buckinghamshire_Economic_Strategy_Digital_May_2026.pdf" },
+        ],
+    },
     {
         title: "Using AI Safely at Work: 10 Practical Questions Answered",
         slug: "safe-ai-at-work",
