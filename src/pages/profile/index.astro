@@ -47,11 +47,11 @@ const credentials = [
                 <div class="profile-hero__copy">
                     <p class="system-label">Professional profile</p>
                     <h1 id="profile-title">Gishan Nissanka</h1>
-                    <p class="profile-role">{gishanRole}</p>
-                    <p class="profile-founder">Founder, Nissanka Advisory</p>
+                    <p class="profile-role lead-copy">{gishanRole}</p>
+                    <p class="profile-founder system-label">Founder, Nissanka Advisory</p>
                     <nav class="profile-actions" aria-label="Professional profile actions">
-                        <FounderLinkedInLink class="profile-action" />
-                        <a class="profile-action" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+                        <FounderLinkedInLink class="text-link" />
+                        <a class="text-link" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
                     </nav>
                 </div>
                 <figure class="profile-portrait">
@@ -73,27 +73,27 @@ const credentials = [
             {credentials.map(([value, label]) => (
                 <div class="credential-item">
                     <p>{value}</p>
-                    <p>{label}</p>
+                    <p class="system-label">{label}</p>
                 </div>
             ))}
         </div>
     </section>
 
     <article class="profile-biography">
-        <section class="profile-section" aria-labelledby="biography-title">
+        <section class="editorial-section" aria-labelledby="biography-title">
             <div class="shell profile-split">
                 <div>
                     <p class="system-label">Executive biography</p>
                     <h2 id="biography-title">Technology, data and AI made practical.</h2>
                 </div>
-                <div class="profile-prose profile-prose--lead">
-                    <p>Gishan Nissanka is an AI transformation and workforce intelligence leader with 20 years of international experience helping large, complex organisations turn technology, data and AI into practical organisational capability. His career spans Vodafone, Ernst &amp; Young, Worldline and Nscale, where he has led work across enterprise platforms, data strategy, analytics, responsible AI, operating models and workforce intelligence.</p>
+                <div class="profile-prose">
+                    <p class="lead-copy">Gishan Nissanka is an AI transformation and workforce intelligence leader with 20 years of international experience helping large, complex organisations turn technology, data and AI into practical organisational capability. His career spans Vodafone, Ernst &amp; Young, Worldline and Nscale, where he has led work across enterprise platforms, data strategy, analytics, responsible AI, operating models and workforce intelligence.</p>
                     <p>Gishan is the Founder of Nissanka Advisory, where he advises executive teams on AI readiness, responsible adoption and the redesign of work around human-AI collaboration. He develops practical transformation roadmaps connecting business value, governance, operating models, leadership behaviour and workforce capability. His work increasingly focuses on the organisational and human side of digital transformation, including the leadership, skills and operating-model changes required to translate AI investment into sustainable value. This perspective is particularly relevant to Sri Lanka as it works to build a more inclusive and resilient digital economy.</p>
                 </div>
             </div>
         </section>
 
-        <section class="profile-section profile-section--paper" aria-labelledby="experience-title">
+        <section class="editorial-section editorial-paper" aria-labelledby="experience-title">
             <div class="shell experience-layout">
                 <div class="experience-intro">
                     <p class="system-label">Selected leadership experience</p>
@@ -116,7 +116,7 @@ const credentials = [
             </div>
         </section>
 
-        <section class="profile-section profile-section--dark" aria-labelledby="speaking-education-title">
+        <section class="editorial-section editorial-dark" aria-labelledby="speaking-education-title">
             <div class="shell profile-split">
                 <div>
                     <p class="system-label">Speaking &amp; executive education</p>
@@ -128,15 +128,15 @@ const credentials = [
                     <aside class="selected-conversation" aria-labelledby="profile-conversation-title">
                         <p class="system-label">Selected conversation</p>
                         <h3 id="profile-conversation-title">Cultivating the AI Mindset: A Conversation with Gishan Nissanka</h3>
-                        <p>Digital Transformation Expo Europe · 2025</p>
-                        <a href={gishanConversationUrl} target="_blank" rel="noopener noreferrer">Read the conversation <span class="visually-hidden">(opens in a new tab)</span> <span aria-hidden="true">→</span></a>
+                        <p class="system-label conversation-meta">Digital Transformation Expo Europe · 2025</p>
+                        <a class="text-link" href={gishanConversationUrl} target="_blank" rel="noopener noreferrer">Read the conversation <span class="visually-hidden">(opens in a new tab)</span> <span aria-hidden="true">→</span></a>
                     </aside>
-                    <a class="profile-inline-link" href="/speaking/">Explore Speaking <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="/speaking/">Explore Speaking <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
 
-        <section class="profile-section" aria-labelledby="education-title">
+        <section class="editorial-section" aria-labelledby="education-title">
             <div class="shell education-layout">
                 <div>
                     <p class="system-label">Education &amp; professional development</p>
@@ -145,8 +145,8 @@ const credentials = [
                 <div class="profile-prose">
                     <p>He completed the Artificial Intelligence Programme at the University of Oxford and the Ethics of AI programme at the London School of Economics. He holds an MSc in Business Information Technology from Buckinghamshire New University, an MBA from Buckinghamshire Business School and a Postgraduate Diploma in Marketing from the Chartered Institute of Marketing.</p>
                     <nav class="profile-next" aria-label="Related profile pages">
-                        <a href="/about/">About Nissanka Advisory <span aria-hidden="true">→</span></a>
-                        <a href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="/about/">About Nissanka Advisory <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
                     </nav>
                 </div>
             </div>
@@ -155,15 +155,15 @@ const credentials = [
 </BaseLayout>
 
 <style>
-    .profile-hero { padding-block: 2rem clamp(4.5rem, 8vw, 8rem); background: var(--colour-paper); border-bottom: var(--border-architectural); }
-    .profile-hero :global(.breadcrumbs) { margin-bottom: clamp(3rem, 7vw, 6rem); }
+    .profile-hero { padding-block: var(--space-4) var(--section-space-compact); background: var(--colour-paper); border-bottom: var(--border-architectural); }
+    .profile-hero :global(.breadcrumbs) { margin-bottom: clamp(2rem, 4vw, 4rem); }
     .profile-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: center; }
     .profile-hero__copy { grid-column: 1 / span 7; }
-    .profile-hero h1 { max-width: 10ch; margin: 1.75rem 0 1.5rem; font-family: var(--font-display); font-size: clamp(4.25rem, 7vw, 7rem); font-weight: 900; font-kerning: normal; font-feature-settings: "kern" 1; letter-spacing: normal; line-height: 0.96; }
-    .profile-role { max-width: 33rem; margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 700; line-height: 1.3; }
-    .profile-founder { margin: 0.75rem 0 0; color: var(--colour-black); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    .profile-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
-    .profile-action { color: inherit; font-size: 0.88rem; font-weight: 700; text-underline-offset: 0.3em; }
+    .profile-hero h1 { margin: var(--space-2) 0; font-size: clamp(3.5rem, 5vw, 4.5rem); letter-spacing: -0.05em; }
+    .profile-role { max-width: 33rem; margin: 0; font-weight: 700; }
+    .profile-founder { margin-top: 0.75rem; color: var(--colour-black); }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) 1.75rem; align-items: center; margin-top: var(--space-4); }
+    .profile-actions :global(.text-link), .profile-next .text-link { margin-top: 0; }
     .profile-portrait { grid-column: 9 / -1; max-width: 25rem; margin: 0 0 0 auto; aspect-ratio: 4 / 5; overflow: hidden; }
     .profile-portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; filter: grayscale(100%); }
     .credential-strip { background: var(--colour-obsidian); color: var(--colour-white); }
@@ -171,48 +171,38 @@ const credentials = [
     .credential-item { min-width: 0; padding: clamp(1.5rem, 3vw, 2.5rem); border-left: 1px solid var(--colour-white); }
     .credential-item:first-child { border-left: 0; }
     .credential-item p { margin: 0; }
-    .credential-item p:first-child { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 900; font-kerning: normal; font-feature-settings: "kern" 1; letter-spacing: normal; line-height: 1; }
-    .credential-item p:last-child { max-width: 19rem; margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; line-height: 1.5; text-transform: uppercase; }
-    .profile-section { padding-block: var(--section-space-standard); border-bottom: var(--border-architectural); }
-    .profile-section--paper { background: var(--colour-paper); }
-    .profile-section--dark { background: var(--colour-obsidian); color: var(--colour-white); }
+    .credential-item p:first-child { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.05; }
+    .credential-item .system-label { max-width: 19rem; margin-top: 0.75rem; }
     .profile-split, .education-layout, .experience-layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
     .profile-split > div:first-child, .education-layout > div:first-child, .experience-intro { grid-column: 1 / span 5; }
     .profile-split > div:last-child, .education-layout > div:last-child, .experience-list { grid-column: 7 / -1; }
-    .profile-section h2 { max-width: 12ch; margin: 1.5rem 0 0; font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5.25rem); font-weight: 900; font-kerning: normal; font-feature-settings: "kern" 1; letter-spacing: normal; line-height: 1; }
     .profile-prose { max-width: 43rem; }
-    .profile-prose p { margin: 0; line-height: 1.8; }
-    .profile-prose p + p { margin-top: 1.5rem; }
-    .profile-prose--lead p:first-child { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.65; }
+    .profile-prose p { margin: 0; }
+    .profile-prose p + p { margin-top: var(--space-3); }
     .experience-list section { padding-block: 2rem; border-top: var(--border-architectural); }
     .experience-list section:first-child { padding-top: 0; border-top: 0; }
-    .experience-list h3 { margin: 0 0 1rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .experience-list p { max-width: 44rem; margin: 0; line-height: 1.8; }
-    .profile-inline-link { display: inline-block; margin-top: 2rem; color: inherit; font-weight: 700; text-underline-offset: 0.3em; }
+    .experience-list h3 { margin: 0 0 var(--space-2); text-transform: uppercase; }
+    .experience-list p { max-width: 44rem; margin: 0; }
     .selected-conversation { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid currentColor; }
-    .selected-conversation h3 { margin: 1rem 0 0; font-size: 1.25rem; line-height: 1.35; }
-    .selected-conversation p:not(.system-label) { margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; }
-    .selected-conversation a { display: inline-block; margin-top: 1rem; color: inherit; font-weight: 700; text-underline-offset: 0.3em; }
+    .selected-conversation h3 { margin: var(--space-2) 0 0; }
+    .selected-conversation .conversation-meta { margin-top: 0.75rem; }
+    .selected-conversation .text-link { margin-top: var(--space-2); }
     .profile-next { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: var(--border-architectural); }
-    .profile-next a { color: inherit; font-weight: 700; text-underline-offset: 0.3em; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     @media (max-width: 52rem) {
         .profile-hero__grid, .profile-split, .education-layout, .experience-layout { grid-template-columns: minmax(0, 1fr); }
         .profile-hero__copy, .profile-portrait, .profile-split > div:first-child, .profile-split > div:last-child, .education-layout > div:first-child, .education-layout > div:last-child, .experience-intro, .experience-list { grid-column: 1; }
-        .profile-portrait { width: min(100%, 32rem); max-width: none; margin: 3rem 0 0; aspect-ratio: 16 / 10; }
+        .profile-portrait { width: min(100%, 32rem); max-width: none; margin: var(--space-2) 0 0; aspect-ratio: 16 / 10; }
         .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .credential-item:nth-child(3) { border-top: 1px solid var(--colour-white); border-left: 0; }
         .credential-item:nth-child(4) { border-top: 1px solid var(--colour-white); }
-        .profile-prose, .experience-list { margin-top: 3rem; }
+        .profile-prose, .experience-list { margin-top: var(--space-3); }
     }
     @media (max-width: 38rem) {
-        .profile-hero h1, .profile-section h2 { overflow-wrap: normal; word-break: normal; hyphens: none; }
-        .profile-hero h1 { font-size: clamp(3.3rem, 16vw, 4.5rem); }
         .profile-actions { display: grid; justify-items: start; }
         .credential-grid { grid-template-columns: minmax(0, 1fr); }
         .credential-item, .credential-item:first-child, .credential-item:nth-child(4) { border-top: 1px solid var(--colour-white); border-left: 0; }
         .credential-item:first-child { border-top: 0; }
-        .profile-section h2 { font-size: clamp(2.3rem, 10vw, 3.5rem); }
         .profile-next { display: grid; }
     }
 </style>
