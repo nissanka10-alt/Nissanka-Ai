@@ -7,10 +7,17 @@ interface Props {
     image?: string;
     imageWidth?: number;
     imageHeight?: number;
+    socialDetails?: {
+        imageAlt?: string;
+        imageType?: "image/jpeg" | "image/png";
+        locale?: string;
+        publishedTime?: string;
+        author?: string;
+    };
     robots?: string;
 }
 
-const { title, description, canonical, type = "website", image, imageWidth, imageHeight, robots } = Astro.props;
+const { title, description, canonical, type = "website", image, imageWidth, imageHeight, socialDetails, robots } = Astro.props;
 const robotsContent = robots ?? "index, follow, max-image-preview:large";
 ---
 
@@ -23,10 +30,16 @@ const robotsContent = robots ?? "index, follow, max-image-preview:large";
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content="Nissanka Advisory" />
+{socialDetails?.locale && <meta property="og:locale" content={socialDetails.locale} />}
 {image && <meta property="og:image" content={new URL(image, canonical)} />}
 {image && imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
 {image && imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+{image && socialDetails?.imageType && <meta property="og:image:type" content={socialDetails.imageType} />}
+{image && socialDetails?.imageAlt && <meta property="og:image:alt" content={socialDetails.imageAlt} />}
+{type === "article" && socialDetails?.publishedTime && <meta property="article:published_time" content={socialDetails.publishedTime} />}
+{type === "article" && socialDetails?.author && <meta property="article:author" content={new URL(socialDetails.author, canonical)} />}
 <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {image && <meta name="twitter:image" content={new URL(image, canonical)} />}
+{image && socialDetails?.imageAlt && <meta name="twitter:image:alt" content={socialDetails.imageAlt} />}
