@@ -1,0 +1,76 @@
+---
+import InsightArticle from "../../../components/insights/InsightArticle.astro";
+import { gishanEntity, organisationEntity } from "../../../config/entities";
+import ArticleBody from "../../../content/insights/illusion-of-human-control.md";
+import { insights } from "../../../data/insights";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const insight = insights.find(({ slug }) => slug === "illusion-of-human-control")!;
+const title = "AI and Human Judgement: The Illusion of Control";
+const description = "Explore how AI influences human judgement, decision-making and workforce capability, and why meaningful human oversight matters for AI governance.";
+const standfirst = "AI is helping organisations make decisions faster. I don't think we're paying enough attention to how it's changing the way people think, question and exercise judgement.";
+const category = "AI Governance";
+const themes = ["Leadership", "Workforce Transformation"];
+const path = `/insights/${insight.slug}/`;
+const url = new URL(path, Astro.site).href;
+const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "@id": `${url}#article`,
+            headline: insight.title,
+            description,
+            url,
+            datePublished: insight.published,
+            inLanguage: "en-GB",
+            articleSection: category,
+            keywords: themes,
+            author: gishanEntity,
+            publisher: organisationEntity,
+            mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        },
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", url).href },
+                { "@type": "ListItem", position: 2, name: "Insights", item: new URL("/insights/", url).href },
+                { "@type": "ListItem", position: 3, name: insight.title, item: url },
+            ],
+        },
+    ],
+};
+---
+
+<BaseLayout
+    {title}
+    {description}
+    {path}
+    type="article"
+    socialDetails={{ locale: "en_GB", publishedTime: insight.published, author: gishanEntity.url }}
+    {structuredData}
+>
+    <div class="human-control-insight">
+        <InsightArticle {insight} {path} {standfirst} eyebrow={[category, ...themes].join(" · ")} openingTreatment="plain">
+            <div class="nk-reading nk-prose">
+                <ArticleBody />
+            </div>
+
+            <nav slot="closing" class="pathways nk-print-hide" aria-label="Related services">
+                <div class="shell">
+                    <p class="system-label">Related services</p>
+                    <a href="/advisory/ai-strategy/">AI &amp; Transformation: governance and safe use</a>
+                    <a href="/advisory/workforce-intelligence/">Workforce Intelligence</a>
+                    <a href="/advisory/leadership/">Leadership Advisory &amp; Development</a>
+                    <a href="/ai-review/">AI Opportunity &amp; Readiness Review</a>
+                </div>
+            </nav>
+        </InsightArticle>
+    </div>
+</BaseLayout>
+
+<style>
+    .human-control-insight :global(.nk-standfirst) {
+        font-style: italic;
+    }
+</style>
