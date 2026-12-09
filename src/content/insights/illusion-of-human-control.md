@@ -1,6 +1,6 @@
 ## From an Oxford seminar to an everyday business question
 
-I recently went to a seminar at Jesus College, hosted by the Institute for Ethics in AI, on Friday 4 December 2026, where Cass Sunstein of Harvard Law School spoke on ["Paternalistic AI? Promises and Threats."](https://www.ox.ac.uk/events/paternalistic-ai-promises-and-threats-by-professor-cass-r-sunstein)
+I recently went to a seminar at Jesus College, hosted by the Institute for Ethics in AI, on Friday 4 December 2026, where Cass Sunstein of Harvard Law School spoke on ["Paternalistic AI? Promises and Threats."](https://www.law.ox.ac.uk/content/event/paternalistic-ai-promises-and-threats)
 
 The question at the centre of it was simple to state and hard to answer. When, if ever, should AI influence people's decisions for their own good?
 
@@ -40,7 +40,7 @@ I want to be clear that this isn't an argument against using AI in performance m
 
 The real question is how much the recommendation shapes the person making the decision, and whether anyone is watching for that.
 
-This isn't new territory for behavioural science. We've known for decades that how information is presented changes the decision people make. [Automation bias](https://doi.org/10.1136/amiajnl-2011-000089), our tendency to over-trust an automated recommendation simply because it's automated, is well documented. As AI gets better at sounding right, that risk deserves more attention, not less.
+This isn't new territory for behavioural science. We've known for decades that how information is presented changes the decision people make. [Automation bias](https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/), our tendency to over-trust an automated recommendation simply because it's automated, is well documented. As AI gets better at sounding right, that risk deserves more attention, not less.
 
 The danger isn't always that AI gets the answer wrong. Sometimes the danger is that a person quietly stops asking whether it's right at all.
 
@@ -145,7 +145,7 @@ Which brings me back to the question I keep coming back to: as AI gets better at
 
 ## References
 
-- University of Oxford (2026). [Paternalistic AI? Promises and threats, by Professor Cass R. Sunstein](https://www.ox.ac.uk/events/paternalistic-ai-promises-and-threats-by-professor-cass-r-sunstein). 4 December 2026.
+- University of Oxford (2026). [Paternalistic AI? Promises and threats, by Professor Cass R. Sunstein](https://www.law.ox.ac.uk/content/event/paternalistic-ai-promises-and-threats). 4 December 2026.
 - Dahmani, L. and Bohbot, V. D. (2020). [Habitual use of GPS negatively impacts spatial memory during self-guided navigation](https://doi.org/10.1038/s41598-020-62877-0). *Scientific Reports*, 10, 6310.
-- Goddard, K., Roudsari, A. and Wyatt, J. C. (2012). [Automation bias: a systematic review of frequency, effect mediators, and mitigators](https://doi.org/10.1136/amiajnl-2011-000089). *Journal of the American Medical Informatics Association*, 19(1), 121–127.
+- Goddard, K., Roudsari, A. and Wyatt, J. C. (2012). [Automation bias: a systematic review of frequency, effect mediators, and mitigators](https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/). *Journal of the American Medical Informatics Association*, 19(1), 121–127.
 - European Commission. [AI Act, Article 26: Obligations of deployers of high-risk AI systems](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26). Regulation (EU) 2024/1689.

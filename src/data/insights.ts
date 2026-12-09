@@ -94,8 +94,7 @@ export const insightRecords: Insight[] = [
         title: "The illusion of human control: are we quietly outsourcing judgement to AI?",
         slug: "illusion-of-human-control",
         summary: "AI is helping organisations make decisions faster. But are we strengthening human judgement or gradually losing the ability to exercise it? Drawing on an Oxford seminar and practical workplace examples, Gishan Nissanka explores the implications for AI governance, leadership and workforce capability.",
-        // Proposed date for review. Confirm against the approved production release date.
-        published: "2026-12-09",
+        published: "2026-12-10",
         author: "Gishan Nissanka",
         readTime: "10 min read",
         topic: "Governance",
