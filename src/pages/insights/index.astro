@@ -3,11 +3,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import InsightPrintMasthead from "../../components/insights/InsightPrintMasthead.astro";
 import "../../styles/insights.css";
-import { featuredInsight, formatInsightDate, insightGeographies, insights, insightTopics } from "../../data/insights";
+import { featuredInsight, formatInsightDate, ghostsInsight, ghostsReviewActive, insightGeographies, insights, insightTopics } from "../../data/insights";
 
-const libraryInsights = insights
+const publishedInsights = insights
     .filter((insight) => insight.slug !== featuredInsight.slug)
     .sort((a, b) => Date.parse(`${b.published}T00:00:00Z`) - Date.parse(`${a.published}T00:00:00Z`));
+const libraryInsights = ghostsReviewActive ? [ghostsInsight, ...publishedInsights] : publishedInsights;
 
 const title = "Insights | Nissanka Advisory";
 const description = "Research, frameworks and practical perspectives on AI adoption, workforce intelligence, leadership, governance and the future of work.";
@@ -23,7 +24,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout {title} {description} path="/insights/" {structuredData}>
+<BaseLayout {title} {description} path="/insights/" robots={ghostsReviewActive ? "noindex, nofollow" : undefined} {structuredData}>
     <div class="nk-insights nk-index">
     <InsightPrintMasthead />
     <section class="nk-index-hero" aria-labelledby="insights-title"><div class="shell"><div class="nk-breadcrumb"><Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights" }]} /></div><div class="nk-hero"><p class="nk-eyebrow">Insights</p><div class="nk-hero-split"><h1 id="insights-title">Ideas become useful when they change a decision.</h1><p class="nk-standfirst">Research, frameworks and practical perspectives for leaders navigating AI, workforce change and organisational transformation.</p></div></div></div></section>
@@ -32,7 +33,7 @@ const structuredData = {
 
     <section id="published-insights" class="featured" aria-labelledby="featured-title"><div class="shell"><p class="system-label">Featured insight</p><article class="featured-grid"><div class="featured-meta"><p>{featuredInsight.format}</p><p>{featuredInsight.topic}</p><p>{featuredInsight.geography}</p>{featuredInsight.readTime && <p>{featuredInsight.readTime}</p>}<p>Published {formatInsightDate(featuredInsight.published)}</p>{featuredInsight.updated && <p>Updated {formatInsightDate(featuredInsight.updated)}</p>}</div><div><h2 id="featured-title">{featuredInsight.title}</h2><p>{featuredInsight.summary}</p><p class="author">By <a href="/profile/">{featuredInsight.author}</a></p><a class="text-link" href={`/insights/${featuredInsight.slug}/`}>Read the full insight <span aria-hidden="true">→</span></a></div></article></div></section>
 
-    {libraryInsights.length > 0 && <section class="published-library" aria-labelledby="library-title"><div class="shell"><p class="system-label">Published insights</p><h2 id="library-title">Research and practical guidance.</h2><div class="library-list">{libraryInsights.map((insight) => <article><div class="library-meta"><span>{insight.topic}</span><span>{insight.geography}</span><span>{insight.format}</span></div><div><h3 class="nk-card-title"><a href={`/insights/${insight.slug}/`}>{insight.displayTitle ?? insight.title}</a></h3>{insight.subtitle && <p class="library-subtitle">{insight.subtitle}</p>}<p>{insight.summary}</p><p class="library-date">Published {formatInsightDate(insight.published)}</p></div></article>)}</div></div></section>}
+    {libraryInsights.length > 0 && <section class="published-library" aria-labelledby="library-title"><div class="shell"><p class="system-label">Published insights</p><h2 id="library-title">Research and practical guidance.</h2><div class="library-list">{libraryInsights.map((insight) => <article><div class="library-meta"><span>{insight.topic}</span><span>{insight.geography}</span><span>{insight.format}</span></div><div><h3 class="nk-card-title"><a href={`/insights/${insight.slug}/`}>{insight.displayTitle ?? insight.title}</a></h3>{insight.subtitle && <p class="library-subtitle">{insight.subtitle}</p>}<p>{insight.summary}</p><p class="library-date">{insight.published ? `Published ${formatInsightDate(insight.published)}` : "Publication date pending · Preview"}</p></div></article>)}</div></div></section>}
 
     <section class="library-note"><div class="shell"><p class="system-label">The library</p><p class="library-statement">The library will grow through published work, not placeholders.</p><p>Future articles, research notes, frameworks and guides will appear here when they are ready.</p><a href="/ideas/">Explore the broader Ideas platform <span aria-hidden="true">→</span></a></div></section>
     </div>

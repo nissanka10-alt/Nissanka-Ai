@@ -89,7 +89,25 @@ export interface DraftInsight extends InsightBase {
 
 export type Insight = PublishedInsight | DraftInsight;
 
+export type EditorialInsight = Insight & { summary: string; author: string };
+
+export const ghostsInsight: EditorialInsight = {
+    title: "The ghosts of 1987: why doesn’t time saved with AI always reach the bottom line?",
+    slug: "the-ghosts-of-1987",
+    summary: "AI is helping people get through their work faster. I’m increasingly interested in what happens to the time we save, who decides how it is used and whether the business is any better off as a result.",
+    author: "Gishan Nissanka",
+    readTime: "10 min read",
+    topic: "AI & Adoption",
+    secondaryTopics: ["Workforce Intelligence", "Leadership"],
+    geography: "Global",
+    audience: ["Business leaders", "HR leaders"],
+    format: "Article",
+    featured: false,
+    status: "Draft",
+};
+
 export const insightRecords: Insight[] = [
+    ghostsInsight,
     {
         title: "The illusion of human control: are we quietly outsourcing judgement to AI?",
         slug: "illusion-of-human-control",
@@ -395,6 +413,15 @@ export const insightRecords: Insight[] = [
 // Public listings, routes and schema must consume this filtered collection, never insightRecords.
 export const insights = insightRecords.filter((insight): insight is PublishedInsight => insight.status === "Published");
 export const featuredInsight = insights.find((insight) => insight.featured) ?? insights[0];
+
+// Only the explicitly authorised article is available in the review build.
+// Ordinary production builds, including main, continue to exclude all drafts.
+export const ghostsReviewActive = ghostsInsight.status === "Draft" && (
+    process.env.WORKERS_CI_BRANCH === "content/ghosts-of-1987" ||
+    (!process.env.WORKERS_CI_BRANCH && (
+        import.meta.env.DEV || process.env.NISSANKA_ARTICLE_REVIEW === "ghosts-of-1987"
+    ))
+);
 
 export function formatInsightDate(value: string): string {
     return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
