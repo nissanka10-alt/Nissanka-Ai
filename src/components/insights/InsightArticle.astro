@@ -2,7 +2,7 @@
 import ArticleUtilities from "../ArticleUtilities.astro";
 import Breadcrumbs from "../Breadcrumbs.astro";
 import InsightPrintMasthead from "./InsightPrintMasthead.astro";
-import { formatInsightDate, type PublishedInsight } from "../../data/insights";
+import { formatInsightDate, type EditorialInsight } from "../../data/insights";
 import "../../styles/insights.css";
 
 interface Feature {
@@ -14,7 +14,7 @@ interface Feature {
 }
 
 interface Props {
-    insight: PublishedInsight;
+    insight: EditorialInsight;
     path: string;
     eyebrow?: string;
     breadcrumbTitle?: string;
@@ -29,7 +29,7 @@ interface Props {
 const {
     insight,
     path,
-    eyebrow = `${insight.topic} · ${insight.published.slice(0, 4)}`,
+    eyebrow = insight.published ? `${insight.topic} · ${insight.published.slice(0, 4)}` : insight.topic,
     breadcrumbTitle = insight.title,
     openingTreatment = "drop-cap",
     standfirst = insight.summary,
@@ -84,7 +84,7 @@ const {
                     <dt>Author</dt>
                     <dd><a href={authorHref} rel="author">{insight.author}</a>{authorDetail && <span class="nk-meta-detail">{authorDetail}</span>}</dd>
                 </div>
-                <div><dt>Published</dt><dd><time datetime={insight.published}>{formatInsightDate(insight.published)}</time></dd></div>
+                <div><dt>Published</dt><dd>{insight.published ? <time datetime={insight.published}>{formatInsightDate(insight.published)}</time> : "Date pending confirmation"}</dd></div>
                 <div><dt>Topic</dt><dd>{insight.topic}</dd></div>
                 <div><dt>Geography</dt><dd>{insight.geography}</dd></div>
                 <div><dt>Format</dt><dd>{insight.format}</dd></div>

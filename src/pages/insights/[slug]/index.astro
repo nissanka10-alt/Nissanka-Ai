@@ -1,0 +1,158 @@
+---
+import InsightArticle from "../../../components/insights/InsightArticle.astro";
+import { gishanEntity, organisationEntity } from "../../../config/entities";
+import { ghostsInsight, ghostsReviewActive, type EditorialInsight } from "../../../data/insights";
+import ArticleBody from "../../../content/insights/the-ghosts-of-1987.html?raw";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+    return ghostsInsight.status === "Published" || ghostsReviewActive
+        ? [{ params: { slug: ghostsInsight.slug }, props: { insight: ghostsInsight } }]
+        : [];
+}
+
+interface Props {
+    insight: EditorialInsight;
+}
+
+const { insight } = Astro.props;
+const title = `${insight.title} | Nissanka Advisory`;
+const description = insight.summary;
+const standfirst = insight.summary;
+const category = "AI Strategy";
+const themes = ["Productivity", "Workforce Transformation"];
+const path = `/insights/${insight.slug}/`;
+const url = new URL(path, Astro.site).href;
+const publicArticle = insight.status === "Published";
+
+const figures = import.meta.glob<string>("../../../assets/insights/the-ghosts-of-1987/*.png", {
+    eager: true,
+    query: "?url",
+    import: "default",
+});
+const articleBody = ArticleBody.replace(/(\b(?:src|srcset)=")figures\/([a-z-]+\.png)"/g, (_, attribute, file) => {
+    const asset = figures[`../../../assets/insights/the-ghosts-of-1987/${file}`];
+    if (!asset) throw new Error(`Missing supplied article figure: ${file}`);
+    return `${attribute}${asset}"`;
+});
+
+const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "@id": `${url}#article`,
+            headline: insight.title,
+            description,
+            url,
+            ...(publicArticle ? { datePublished: insight.published } : {}),
+            inLanguage: "en-GB",
+            articleSection: category,
+            keywords: themes,
+            author: gishanEntity,
+            publisher: organisationEntity,
+            mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        },
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", url).href },
+                { "@type": "ListItem", position: 2, name: "Insights", item: new URL("/insights/", url).href },
+                { "@type": "ListItem", position: 3, name: insight.title, item: url },
+            ],
+        },
+    ],
+};
+---
+
+<BaseLayout
+    {title}
+    {description}
+    {path}
+    type="article"
+    robots={publicArticle ? undefined : "noindex, nofollow"}
+    socialDetails={{ locale: "en_GB", publishedTime: publicArticle ? insight.published : undefined, author: gishanEntity.url }}
+    {structuredData}
+>
+    <div class="ghosts-insight">
+        <InsightArticle {insight} {path} {standfirst} eyebrow={[category, ...themes].join(" · ")} openingTreatment="plain">
+            <div class="nk-reading nk-prose" set:html={articleBody} />
+
+            <nav slot="closing" class="pathways nk-print-hide" aria-label="Related services">
+                <div class="shell">
+                    <p class="system-label">Related services</p>
+                    <a href="/advisory/ai-strategy/">AI &amp; Transformation: governance and safe use</a>
+                    <a href="/advisory/workforce-intelligence/">Workforce Intelligence</a>
+                    <a href="/advisory/leadership/">Leadership Advisory &amp; Development</a>
+                    <a href="/ai-review/">AI Opportunity &amp; Readiness Review</a>
+                </div>
+            </nav>
+        </InsightArticle>
+    </div>
+</BaseLayout>
+
+<style>
+    .ghosts-insight :global(.nk-standfirst) {
+        font-style: italic;
+    }
+
+    .ghosts-insight :global(.nk-prose > p.ghosts-opening) {
+        --ghosts-lines: 3;
+        --ghosts-fallback-size: 5.4em;
+    }
+
+    @media (max-width: 640px) {
+        .ghosts-insight :global(.nk-prose > p.ghosts-opening) {
+            --ghosts-lines: 2;
+            --ghosts-fallback-size: 3.2em;
+        }
+    }
+
+    .ghosts-insight :global(.nk-prose > p.ghosts-opening::first-letter) {
+        font-family: "Bodoni Moda", Georgia, serif;
+        font-weight: 600;
+        font-kerning: normal;
+        font-optical-sizing: none;
+        font-variation-settings: "opsz" var(--nk-display-opsz);
+        letter-spacing: normal;
+        color: #000;
+        margin-right: 0.4rem;
+        -webkit-initial-letter: var(--ghosts-lines);
+        initial-letter: var(--ghosts-lines);
+    }
+
+    @supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+        .ghosts-insight :global(.nk-prose > p.ghosts-opening) {
+            display: flow-root;
+        }
+
+        .ghosts-insight :global(.nk-prose > p.ghosts-opening::first-letter) {
+            float: left;
+            font-size: var(--ghosts-fallback-size);
+            line-height: 0.86;
+            margin-top: 0.04em;
+        }
+    }
+
+    .ghosts-insight :global(.nk-prose figure) {
+        margin: clamp(1.75rem, 4vw, 2.5rem) 0;
+        padding: 0;
+        break-inside: avoid;
+    }
+
+    .ghosts-insight :global(.nk-prose figure picture),
+    .ghosts-insight :global(.nk-prose figure img) {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .ghosts-insight :global(.nk-prose .last) {
+        margin-top: 2rem;
+        border-top: 1px solid var(--nk-rule-strong);
+        padding-top: 1.25rem;
+        font-style: italic;
+        font-size: clamp(1.1875rem, 1.55vw, 1.375rem);
+        line-height: 1.5;
+    }
+</style>
