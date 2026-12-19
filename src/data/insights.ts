@@ -94,7 +94,7 @@ export type EditorialInsight = Insight & { summary: string; author: string };
 export const ghostsInsight: EditorialInsight = {
     title: "The ghosts of 1987: why doesn’t time saved with AI always reach the bottom line?",
     slug: "the-ghosts-of-1987",
-    summary: "AI is helping people get through their work faster. I’m increasingly interested in what happens to the time we save, who decides how it is used and whether the business is any better off as a result.",
+    summary: "When a team tells me AI has saved them hours, I want to know who gets the work next. What decision can that person now make in time?",
     author: "Gishan Nissanka",
     readTime: "10 min read",
     topic: "AI & Adoption",
