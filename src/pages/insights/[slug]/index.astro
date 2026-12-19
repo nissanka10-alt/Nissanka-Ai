@@ -96,6 +96,44 @@ const structuredData = {
         font-style: italic;
     }
 
+    .ghosts-insight :global(.nk-prose > p.ghosts-opening) {
+        --ghosts-lines: 3;
+        --ghosts-fallback-size: 5.4em;
+    }
+
+    @media (max-width: 640px) {
+        .ghosts-insight :global(.nk-prose > p.ghosts-opening) {
+            --ghosts-lines: 2;
+            --ghosts-fallback-size: 3.2em;
+        }
+    }
+
+    .ghosts-insight :global(.nk-prose > p.ghosts-opening::first-letter) {
+        font-family: "Bodoni Moda", Georgia, serif;
+        font-weight: 600;
+        font-kerning: normal;
+        font-optical-sizing: none;
+        font-variation-settings: "opsz" var(--nk-display-opsz);
+        letter-spacing: normal;
+        color: #000;
+        margin-right: 0.4rem;
+        -webkit-initial-letter: var(--ghosts-lines);
+        initial-letter: var(--ghosts-lines);
+    }
+
+    @supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+        .ghosts-insight :global(.nk-prose > p.ghosts-opening) {
+            display: flow-root;
+        }
+
+        .ghosts-insight :global(.nk-prose > p.ghosts-opening::first-letter) {
+            float: left;
+            font-size: var(--ghosts-fallback-size);
+            line-height: 0.86;
+            margin-top: 0.04em;
+        }
+    }
+
     .ghosts-insight :global(.nk-prose figure) {
         margin: clamp(1.75rem, 4vw, 2.5rem) 0;
         padding: 0;
